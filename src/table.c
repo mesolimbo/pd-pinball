@@ -33,11 +33,11 @@ const Rail RAILS[RAIL_COUNT] = {
 	{ { 131, 82 }, { 131, 110 }, 3 },
 	{ { 167, 82 }, { 167, 110 }, 3 },
 	{ { 203, 82 }, { 203, 110 }, 3 },
-	// Flipper guides
-	{ { 34, 540 }, { 34, 606 }, 2 },
-	{ { 34, 606 }, { 92, 637 }, 2 },
-	{ { MIRROR(34), 540 }, { MIRROR(34), 606 }, 2 },
-	{ { MIRROR(34), 606 }, { MIRROR(92), 637 }, 2 },
+	// Flipper guides, set just above the flipper surface so a slow ball cannot catch on the pivot
+	{ { 28, 525 }, { 28, 599.3f }, 2 },
+	{ { 28, 599.3f }, { 92, 633.5f }, 2 },
+	{ { MIRROR(28), 525 }, { MIRROR(28), 599.3f }, 2 },
+	{ { MIRROR(28), 599.3f }, { MIRROR(92), 633.5f }, 2 },
 };
 
 const Block BLOCKS[BLOCK_COUNT] = {
@@ -175,7 +175,7 @@ static void collideFeatures(Table* t)
 
 	for (int i = 0; i < BUMPER_COUNT; i++) {
 		if (collideSegment(ball, BUMPERS[i].pos, BUMPERS[i].pos, BUMPERS[i].radius, 0.6f, 380.0f) > 0.0f) {
-			// A small sideways push stops endless bounces between two bumpers.
+			// A small random push here and on the slingshots stops endless repeating bounces.
 			ball->vel.x += (randomUnit(t) - 0.5f) * 60.0f;
 			t->bumperFlash[i] = FLASH_TIME;
 			t->events |= EVENT_BUMPER;
@@ -185,7 +185,8 @@ static void collideFeatures(Table* t)
 
 	for (int i = 0; i < SLING_COUNT; i++) {
 		const Vec2* p = SLINGS[i].points;
-		if (collideSegment(ball, p[0], p[1], 0, 0.5f, 340.0f) > 0.0f) {
+		if (collideSegment(ball, p[0], p[1], 0, 0.5f, 250.0f) > 0.0f) {
+			ball->vel.x += (randomUnit(t) - 0.5f) * 60.0f;
 			t->slingFlash[i] = FLASH_TIME;
 			t->events |= EVENT_SLING;
 			addScore(t, 10);
