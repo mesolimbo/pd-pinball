@@ -1,0 +1,6 @@
+name=PD Pinball
+author=PD Pinball
+description=A three-screen-tall pinball table
+bundleID=com.example.pdpinball
+version=0.1.0
+buildNumber=1

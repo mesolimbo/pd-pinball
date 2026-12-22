@@ -1,0 +1,14 @@
+{
+    "version": 4,
+    "configurations": [
+        {
+            "name": "Playdate Simulator",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${env:PLAYDATE_SDK_PATH}/C_API"
+            ],
+            "defines": ["TARGET_EXTENSION=1", "TARGET_SIMULATOR=1", "_WINDLL=1"],
+            "cStandard": "c11"
+        }
+    ]
+}

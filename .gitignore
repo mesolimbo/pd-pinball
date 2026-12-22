@@ -1,0 +1,5 @@
+build-device/
+build-sim/
+*.pdx/
+Source/pdex.*
+.sentry-native/
