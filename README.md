@@ -24,3 +24,7 @@ Run `./build.sh` in Git Bash. It needs the Playdate SDK (`PLAYDATE_SDK_PATH`), C
 - `src/physics.c`: ball and flipper collisions.
 - `src/render.c`, `src/sound.c`, `src/main.c`: drawing, sound, and game flow.
 - `tests/table_test.c`: plays automated games and fails if a ball escapes or sticks.
+
+## License
+
+[Apache License 2.0](LICENSE)
