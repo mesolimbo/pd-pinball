@@ -27,4 +27,4 @@ Run `./build.sh` in Git Bash. It needs the Playdate SDK (`PLAYDATE_SDK_PATH`), C
 
 ## License
 
-[Apache License 2.0](LICENSE)
+Copyright 2026 tinymicrobe. Licensed under the [Apache License 2.0](LICENSE).
