@@ -2,6 +2,8 @@
 
 A Playdate pinball game in C. The table is 720 pixels tall, three times the screen height, and the view follows the ball.
 
+<img src="docs/table.png" width="320" alt="The full pinball table, from the top lanes down to the flippers">
+
 | Control | Action |
 | --- | --- |
 | Left arrow | Left flipper |
